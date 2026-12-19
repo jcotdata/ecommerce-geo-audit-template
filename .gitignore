@@ -1,0 +1,16 @@
+# Salidas privadas y diagnósticos específicos de cliente (NO publicar en GitHub)
+data/
+output/
+logs/
+*.pdf
+
+# Datos sensibles / variables de entorno
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

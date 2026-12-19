@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Radiografía E-Commerce (Plantilla Genérica)</title>
+  <style>
+    @page {
+      size: 8.5in 11in;
+      margin: 0.48in 0.5in 0.48in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.38;
+      color: #1E293B;
+      background: #FFFFFF;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      height: 9.95in;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header de página interior */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #0F2744;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .page-header .kicker {
+      font-size: 7.5pt;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0F766E;
+    }
+
+    .page-header .page-num {
+      font-size: 7.5pt;
+      color: #64748B;
+    }
+
+    h1 {
+      font-size: 21pt;
+      line-height: 1.18;
+      color: #0F2744;
+      margin: 0 0 8px 0;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      color: #0F2744;
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: #0F2744;
+      margin: 12px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+    }
+
+    /* Portada */
+    .cover-hero {
+      background: #0F2744;
+      color: #FFFFFF;
+      padding: 30px 28px 26px 28px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      background: #0F766E;
+      color: #FFFFFF;
+      font-size: 7.5pt;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+
+    .cover-hero h1 {
+      color: #FFFFFF;
+      font-size: 24pt;
+      margin-bottom: 8px;
+    }
+
+    .cover-subtitle {
+      font-size: 11pt;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+
+    .cover-meta {
+      border-top: 1px solid #334155;
+      padding-top: 10px;
+      font-size: 8.2pt;
+      color: #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Tarjetas KPI */
+    .kpi-grid {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 8px 0;
+      margin: 12px -8px 16px -8px;
+    }
+
+    .kpi-card {
+      display: table-cell;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0F2744;
+      border-radius: 4px;
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    .kpi-card.verificado { border-top-color: #0F766E; }
+    .kpi-card.parcial { border-top-color: #B45309; }
+    .kpi-card.descartado { border-top-color: #64748B; }
+
+    .kpi-val {
+      font-size: 18pt;
+      font-weight: bold;
+      color: #0F2744;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 7.5pt;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+
+    /* Badges de estado */
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 6.8pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-verificado { background: #CCFBF1; color: #0F766E; }
+    .badge-parcial { background: #FEF3C7; color: #92400E; }
+    .badge-descartado { background: #E2E8F0; color: #475569; }
+    .badge-alta { background: #FEE2E2; color: #B91C1C; }
+    .badge-media { background: #DBEAFE; color: #1E40AF; }
+
+    /* Callouts y cajas */
+    .callout {
+      background: #F8FAFC;
+      border-left: 3.5px solid #0F766E;
+      padding: 9px 12px;
+      margin: 10px 0 12px 0;
+      font-size: 8.4pt;
+    }
+
+    .callout-warn {
+      background: #FFFBEB;
+      border-left-color: #B45309;
+    }
+
+    .two-col {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 10px 0;
+      margin: 6px -10px;
+    }
+
+    .col {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    /* Tablas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 7.9pt;
+    }
+
+    th {
+      background: #0F2744;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6px 7px;
+      font-weight: bold;
+      font-size: 7.4pt;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      padding: 5.5px 7px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* Tabla compacta Plan 30-60-90 */
+    table.plan-table {
+      font-size: 7.3pt;
+      line-height: 1.32;
+      margin: 6px 0 8px 0;
+    }
+
+    table.plan-table th {
+      padding: 4.5px 6px;
+      font-size: 7.1pt;
+    }
+
+    table.plan-table td {
+      padding: 4.5px 6px;
+    }
+
+    tr.phase-row td {
+      background: #E2E8F0 !important;
+      color: #0F2744;
+      font-weight: bold;
+      font-size: 7.4pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 6px;
+    }
+
+    /* Imágenes */
+    .figure {
+      margin: 10px 0 12px 0;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 8px;
+      background: #FFFFFF;
+    }
+
+    .figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 7.2pt;
+      color: #64748B;
+      margin-top: 5px;
+      text-align: left;
+      font-style: italic;
+    }
+
+    /* Pie discreto de Página 6 (8 pt, gris neutro) */
+    .p6-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #CBD5E1;
+      padding-top: 7px;
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #64748B;
+    }
+
+    .p6-footer strong {
+      color: #475569;
+    }
+
+    .small-muted {
+      font-size: 7.4pt;
+      color: #64748B;
+    }
+
+    .mono {
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 7.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1: PORTADA Y RESUMEN EJECUTIVO ==================== -->
+  <section class="page">
+    <div class="cover-hero">
+      <div class="cover-tag">Diagnóstico Comercial Privado &bull; Fuentes Públicas</div>
+      <h1>Radiografía E-Commerce<br/>Cliente Ejemplo (ZMM)</h1>
+      <div class="cover-subtitle">
+        Detección de fugas en vitrina digital e inteligencia territorial competitiva<br/>
+        para la Zona Metropolitana de Monterrey
+      </div>
+      <div class="cover-meta">
+        <span><strong>Preparado por:</strong> José Carlos Ornelas &bull; Candidato a Analista de E-Commerce</span>
+        <span><strong>Corte:</strong> {{cutoff_date}} &bull; <strong>Esquema:</strong> Pydantic v{{schema_version}}</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">{{total_findings}}</div>
+        <div class="kpi-label">Hallazgos Auditados</div>
+      </div>
+      <div class="kpi-card verificado">
+        <div class="kpi-val">{{count_verificado}}</div>
+        <div class="kpi-label">Estado: Verificado</div>
+      </div>
+      <div class="kpi-card parcial">
+        <div class="kpi-val">{{count_parcial}}</div>
+        <div class="kpi-label">Estado: Parcial</div>
+      </div>
+      <div class="kpi-card descartado">
+        <div class="kpi-val">{{count_descartado}}</div>
+        <div class="kpi-label">Estado: Descartado</div>
+      </div>
+    </div>
+
+    <h2>Resumen ejecutivo</h2>
+    <p>
+      Este documento presenta un diagnóstico <strong>no oficial</strong> de <strong>ejemplo-ecommerce.com.mx</strong>,
+      su presencia en <strong>marketplace externo</strong> y la cobertura física en la
+      <strong>Zona Metropolitana de Monterrey (ZMM)</strong>, construido exclusivamente con fuentes públicas
+      verificables. El objetivo es ofrecer una hoja de ruta accionable para reducir fugas inmediatas de
+      conversión y priorizar la inversión publicitaria hiperlocal.
+    </p>
+
+    <div class="callout">
+      <strong>Principio de rigor analítico:</strong> Cada hallazgo incluye etiqueta de estado
+      (<span class="badge badge-verificado">verificado</span>,
+      <span class="badge badge-parcial">parcial</span> o
+      <span class="badge badge-descartado">descartado</span>), fuente, fecha de captura y nota de
+      limitación. Ninguna métrica interna (ERP/POS o pauta privada) se asume sin validación directa.
+    </div>
+
+    <h3>Top 3 fugas con mayor impacto inmediato</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 8%;">ID</th>
+          <th style="width: 28%;">Hallazgo</th>
+          <th style="width: 14%;">Impacto</th>
+          <th style="width: 14%;">Estado</th>
+          <th style="width: 36%;">Acción rápida recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>F-01</strong></td>
+          <td>Dicotomía de stock en vitrina: <code>0</code> en línea premium vs. tope fijo <code>100</code> en líneas económicas.</td>
+          <td><span class="badge badge-alta">Alto</span></td>
+          <td><span class="badge badge-parcial">Parcial</span></td>
+          <td>Conciliar contra ERP/POS y redirigir pauta pagada fuera de SKUs agotados.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-03</strong></td>
+          <td>Promociones con vigencia vencida y URL de restricciones con error tipográfico.</td>
+          <td><span class="badge badge-alta">Alto</span></td>
+          <td><span class="badge {{badge_f03}}">{{status_f03}}</span></td>
+          <td>Retirar promos vencidas y aplicar redirección <code>301</code> al slug correcto.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-06</strong></td>
+          <td>Referencias clave marcadas como <em>&ldquo;Agotado&rdquo;</em> en marketplace externo.</td>
+          <td><span class="badge badge-alta">Alto</span></td>
+          <td><span class="badge badge-parcial">Parcial</span></td>
+          <td>Conciliar disponibilidad y precios del Top 30 de SKUs entre sitio propio y marketplace.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Estructura del reporte</h3>
+    <div class="two-col">
+      <div class="col">
+        <div class="card">
+          <strong>Pág. 2 — Fugas de inventario y vitrina</strong><br/>
+          <span class="small-muted">Patrón 0 vs. 100, URLs con error tipográfico y vigencias vencidas.</span>
+        </div>
+        <div class="card">
+          <strong>Pág. 3 — Sucursales, reseñas y omnicanalidad</strong><br/>
+          <span class="small-muted">Discrepancia 5 vs. 6 sucursales, reseñas en 0 y marketplace externo.</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <strong>Pág. 4 — Velocidad móvil y Core Web Vitals</strong><br/>
+          <span class="small-muted">Google PageSpeed Insights v5 / CrUX frente a metas p75.</span>
+        </div>
+        <div class="card">
+          <strong>Pág. 5 — Territorio ZMM (DENUE SCIAN 468213)</strong><br/>
+          <span class="small-muted">Mapa de 6 sucursales con radios de 3 y 5 km para pauta hiperlocal.</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border-left: 3.5px solid #0F2744; background: #F8FAFC;">
+      <strong>Pág. 6 — Plan de acción 30–60–90 días y nota metodológica</strong><br/>
+      <span class="small-muted">9 acciones concretas con indicador/meta, dependencia interna y acceso a la plantilla metodológica en GitHub.</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 2: FUGAS DE INVENTARIO Y VITRINA ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Sección 01 &bull; Detección de Fugas en Vitrina</span>
+      <span class="page-num">Página 2 de 6</span>
+    </div>
+
+    <h2>Inventario en vitrina, URLs y vigencias comerciales</h2>
+    <p>
+      En comercio electrónico de llantas, la precisión de disponibilidad y vigencias determina si el gasto en
+      pauta pagada convierte en instalación o genera rebote y fricción en soporte. El análisis público detectó
+      dos patrones críticos de higiene operativa.
+    </p>
+
+    <div class="figure">
+      <img src="{{img_stock_pattern}}" alt="Patrón de stock en vitrina 0 vs 100" />
+      <div class="figure-caption">
+        Figura 1. Patrón ilustrativo observado en vitrina pública: referencias premium agotadas (0) frente a un tope numérico fijo (100) en líneas económicas. Requiere validación interna contra ERP/POS.
+      </div>
+    </div>
+
+    <h3>Lectura operativa del patrón <code>0</code> vs. <code>100</code></h3>
+    <div class="two-col">
+      <div class="col">
+        <div class="card">
+          <strong>Riesgo A — Pauta sobre SKUs agotados</strong><br/>
+          Cuando un anuncio de Google Shopping o campaña social aterriza en una referencia premium con stock
+          <code>0</code>, el costo por clic (CPC) se pierde antes del carrito.
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <strong>Riesgo B — Stock virtual sin SLA</strong><br/>
+          Un tope constante de <code>100</code> unidades suele indicar regla de catálogo o inventario de proveedor.
+          Sin sincronización real, compromete el SLA de <em>&ldquo;Compra online, instala hoy&rdquo;</em>.
+        </div>
+      </div>
+    </div>
+
+    <h3>Higiene técnica y comercial en vitrina pública</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 8%;">ID</th>
+          <th style="width: 24%;">Hallazgo</th>
+          <th style="width: 34%;">Evidencia registrada</th>
+          <th style="width: 14%;">Estado</th>
+          <th style="width: 20%;">Riesgo de negocio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>F-01</strong></td>
+          <td>Stock <code>0</code> vs. tope fijo <code>100</code></td>
+          <td>Referencias premium en 0; líneas económicas con tope fijo 100.</td>
+          <td><span class="badge badge-parcial">Parcial</span></td>
+          <td>Desperdicio de pauta y cancelaciones post-compra.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-02</strong></td>
+          <td>URL con error tipográfico</td>
+          <td class="mono">/cms/ejemplo-restricciones<br/><span class="small-muted">Sin redirección 301 al slug correcto.</span></td>
+          <td><span class="badge {{badge_f02}}">{{status_f02}}</span></td>
+          <td>Fricción en confianza y deuda técnica SEO.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-03</strong></td>
+          <td>Promociones vencidas</td>
+          <td>Campañas promocionales con vigencia cerrada visibles en vitrina.</td>
+          <td><span class="badge {{badge_f03}}">{{status_f03}}</span></td>
+          <td>Pérdida de credibilidad y quejas por precio/vigencia.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <strong>Nota de limitación (trazabilidad):</strong> La verificación automática vía HTTP (<span class="mono">requests</span>)
+      no inspecciona texto incrustado en imágenes de banners promocionales ni el ERP/POS interno. Por ello,
+      las acciones de los <strong>Días 1–30</strong> (Pág. 6) inician con la conciliación interna directa.
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 3: SUCURSALES, RESEÑAS Y OMNICANALIDAD ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Sección 02 &bull; Consistencia, Confianza y Marketplace</span>
+      <span class="page-num">Página 3 de 6</span>
+    </div>
+
+    <h2>Sucursales (5 vs. 6), prueba social y marketplace externo</h2>
+    <p>
+      Además de la vitrina principal, el cliente local valida dónde instalar sus llantas, qué opinan otros
+      compradores y si el precio/disponibilidad coincide en marketplaces externos. En estos tres frentes se
+      encontraron oportunidades concretas de mejora sin requerir presupuesto adicional de pauta.
+    </p>
+
+    <div class="figure">
+      <img src="{{img_branch_consistency}}" alt="Matriz de consistencia de sucursales" />
+      <div class="figure-caption">
+        Figura 2. Comparativa de presencia de sucursales entre Portada, /cms/sucursales y /tiendas. Una sucursal adicional aparece en /tiendas (6), pero falta en la comunicación base (5).
+      </div>
+    </div>
+
+    <h3>Matriz de hallazgos omnicanal y confianza</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 8%;">ID</th>
+          <th style="width: 24%;">Frente evaluado</th>
+          <th style="width: 36%;">Evidencia y observación</th>
+          <th style="width: 14%;">Estado</th>
+          <th style="width: 18%;">Prioridad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>F-05</strong></td>
+          <td>Discrepancia de sucursales (5 vs. 6)</td>
+          <td>Portada y <code>/cms/sucursales</code> listan 5 ubicaciones; <code>/tiendas</code> incluye una <strong>sucursal adicional</strong>. Revisar municipio exacto en fichas locales.</td>
+          <td><span class="badge badge-verificado">Verificado</span></td>
+          <td><span class="badge badge-media">Media</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-04</strong></td>
+          <td>Prueba social inactiva</td>
+          <td>Módulo de comentarios en sitio propio muestra <code>0</code> comentarios; fichas fragmentadas en directorios locales.</td>
+          <td><span class="badge badge-parcial">Parcial</span></td>
+          <td><span class="badge badge-media">Media</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>F-06</strong></td>
+          <td>Brecha en marketplace externo</td>
+          <td>Catálogo en marketplace externo muestra referencias clave como <em>&ldquo;Agotado&rdquo;</em> frente al sitio propio.</td>
+          <td><span class="badge badge-parcial">Parcial</span></td>
+          <td><span class="badge badge-alta">Alta</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Por qué priorizar la paridad omnicanal y reseñas:</strong> En compras de ticket medio-alto
+      (juego de 2 o 4 llantas), mostrar reseñas verificadas post-instalación y mantener consistencia de
+      <em>Nombre–Dirección–Teléfono (NAP)</em> en las 6 sucursales reduce la incertidumbre del comprador nuevo
+      y mejora el posicionamiento orgánico local.
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 4: CORE WEB VITALS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Sección 03 &bull; Rendimiento Web y Experiencia Móvil</span>
+      <span class="page-num">Página 4 de 6</span>
+    </div>
+
+    <h2>Core Web Vitals (Móvil / Escritorio) — PageSpeed Insights v5</h2>
+    <p>
+      El tráfico pagado y orgánico de búsqueda local es mayoritariamente móvil. La auditoría de rendimiento
+      evalúa el sitio frente a los umbrales recomendados por Google para el percentil 75 (<code>p75</code>)
+      de usuarios reales (CrUX) y métricas de laboratorio (Lighthouse).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Estrategia</th>
+          <th style="width: 14%;">Score Perf.</th>
+          <th style="width: 14%;">LCP</th>
+          <th style="width: 14%;">INP</th>
+          <th style="width: 12%;">CLS</th>
+          <th style="width: 14%;">TTFB</th>
+          <th style="width: 14%;">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{cwv_rows}}
+      </tbody>
+    </table>
+
+    <div class="kpi-grid">
+      <div class="kpi-card verificado">
+        <div class="kpi-val">&le; 2.5 s</div>
+        <div class="kpi-label">Meta LCP (p75 móvil)</div>
+      </div>
+      <div class="kpi-card verificado">
+        <div class="kpi-val">&le; 200 ms</div>
+        <div class="kpi-label">Meta INP (p75 móvil)</div>
+      </div>
+      <div class="kpi-card verificado">
+        <div class="kpi-val">&le; 0.10</div>
+        <div class="kpi-label">Meta CLS (p75 móvil)</div>
+      </div>
+    </div>
+
+    <h3>Focos técnicos prioritarios en PrestaShop</h3>
+    <div class="two-col">
+      <div class="col">
+        <div class="card">
+          <strong>1. Peso y formato de banners</strong><br/>
+          Comprimir banners principales a WebP/AVIF y definir atributos explícitos <code>width</code> y
+          <code>height</code> para evitar saltos de diseño (CLS) y acelerar LCP.
+        </div>
+        <div class="card">
+          <strong>2. Scripts de terceros y caché</strong><br/>
+          Diferir etiquetas no críticas (píxeles, widgets de chat) y validar caché de navegador/CDN para
+          reducir bloqueo del hilo principal (INP).
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <strong>3. Buscador por medida y rin</strong><br/>
+          Medir tiempo de respuesta del servidor (TTFB) en filtros de ancho/perfil/rin, que es el paso
+          más crítico en la intención de compra móvil.
+        </div>
+        <div class="card">
+          <strong>4. Flujo &ldquo;Compra online, instala hoy&rdquo;</strong><br/>
+          Mostrar disponibilidad por sucursal y opciones de 3 y 6 MSI directamente en la ficha del producto
+          para acortar el camino al checkout móvil.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>Nota de captura:</strong> {{cwv_limitation}}
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 5: INTELIGENCIA TERRITORIAL ZMM ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Sección 04 &bull; Inteligencia de Mercado Territorial</span>
+      <span class="page-num">Página 5 de 6</span>
+    </div>
+
+    <h2>Cobertura ZMM y cruce DENUE (<code>SCIAN 468213</code>)</h2>
+    <p>
+      El mapa territorial cruza las 6 sucursales en la Zona Metropolitana de Monterrey con
+      radios operativos de <strong>3 km</strong> y de influencia de <strong>5 km</strong>, preparados para
+      superponer el directorio económico oficial de INEGI DENUE (actividad
+      <em>SCIAN 468213: Comercio al por menor de llantas y cámaras</em>).
+    </p>
+
+    <div class="figure">
+      <img src="{{img_zmm_map}}" alt="Mapa territorial ZMM con radios 3 y 5 km" />
+      <div class="figure-caption">
+        Figura 3. Geolocalización de referencia de las 6 sucursales en la ZMM (con sucursal adicional* en rombo ámbar) con anillos de 3 y 5 km. Modo de capa DENUE: {{denue_source_mode}}.
+      </div>
+    </div>
+
+    <h3>Inventario territorial de sucursales</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 10%;">ID</th>
+          <th style="width: 18%;">Sucursal</th>
+          <th style="width: 24%;">Municipio (a homologar)</th>
+          <th style="width: 16%;">En portada/CMS</th>
+          <th style="width: 11%;">En /tiendas</th>
+          <th style="width: 21%;">DENUE (3 km / 5 km)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{branch_rows}}
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Aplicación comercial:</strong> Diferenciar zonas de baja vs. alta saturación de competidores
+      permite segmentar pauta hiperlocal destacando <em>instalación gratis local</em> en los anillos de
+      3–5 km y <em>envío gratis nacional</em> fuera de cobertura física, comparando CPA y ROAS frente a
+      campañas genéricas.
+    </div>
+    <p class="small-muted"><strong>Nota de fuente territorial:</strong> {{denue_limitation}}</p>
+  </section>
+
+  <!-- ==================== PÁGINA 6: PLAN 30–60–90 DÍAS + PIE DISCRETO ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="kicker">Sección 05 &bull; Hoja de Ruta Ejecutable</span>
+      <span class="page-num">Página 6 de 6</span>
+    </div>
+
+    <h2>Plan de acción 30–60–90 días (Rol: Analista de E-Commerce)</h2>
+    <p style="font-size: 8.3pt; margin-bottom: 6px;">
+      Secuencia diseñada para capturar victorias rápidas sin presupuesto adicional durante el primer mes,
+      corregir conversión móvil y prueba social en el segundo, e institucionalizar crecimiento territorial
+      y gobierno de datos en el tercero.
+    </p>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th style="width: 4%;">#</th>
+          <th style="width: 44%;">Acción concreta</th>
+          <th style="width: 30%;">Indicador / Meta</th>
+          <th style="width: 22%;">Dependencia interna</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="phase-row">
+          <td colspan="4">Días 1–30 &mdash; Higiene y victorias rápidas (sin presupuesto extra)</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>1</strong></td>
+          <td><strong>Saneamiento de stock en vitrina y pauta:</strong> Validar contra ERP/POS si el <code>0</code> en líneas premium y el tope fijo <code>100</code> en líneas económicas reflejan inventario real o reglas de proveedor; pausar o redirigir pauta en SKUs agotados.</td>
+          <td>Redirigir todos los clics de anuncios a SKUs con stock confirmado; validación inicial en <code>&le; 10 días hábiles</code>.</td>
+          <td>Sistemas / Almacén + Responsable de Pauta</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>2</strong></td>
+          <td><strong>Corrección de URLs, vigencias y fichas de sucursal:</strong> Corregir slug con error tipográfico (redirección <code>301</code>), retirar/archivar promos vencidas y unificar sucursales entre portada, <code>/cms/sucursales</code> y <code>/tiendas</code> homologando municipios.</td>
+          <td><code>0</code> promos vencidas visibles y consistencia completa de nombres, direcciones y municipios.</td>
+          <td>Administración E-commerce / Operaciones</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>3</strong></td>
+          <td><strong>Auditoría de paridad omnicanal (Marketplace):</strong> Conciliar diferencias de precio y disponibilidad entre el sitio propio y el catálogo activo en marketplaces externos.</td>
+          <td>Top 30 de SKUs conciliados entre sitio propio y marketplace.</td>
+          <td>Comercial / Operación Marketplace</td>
+        </tr>
+
+        <tr class="phase-row">
+          <td colspan="4">Días 31–60 &mdash; Conversión móvil y prueba social</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>4</strong></td>
+          <td><strong>Optimización de velocidad móvil (Core Web Vitals):</strong> Atacar cuellos de botella detectados en Google PageSpeed Insights v5 / CrUX (peso de banners, caché, scripts de terceros y respuesta del buscador por medida/rin).</td>
+          <td>Acercar el p75 móvil a <code>LCP &le; 2.5 s</code>, <code>INP &le; 200 ms</code>, <code>CLS &le; 0.1</code>.</td>
+          <td>Desarrollo / Hosting</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>5</strong></td>
+          <td><strong>Activación de reseñas verificadas:</strong> Automatizar solicitud post-instalación (correo o WhatsApp) para alimentar el módulo de reseñas en producto y reclamar/actualizar fichas en directorios locales.</td>
+          <td>Primeras <code>&ge; 20</code> reseñas verificadas en SKUs clave y fichas locales reclamadas.</td>
+          <td>Atención a clientes / Encargados de sucursal</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>6</strong></td>
+          <td><strong>Simplificación de &ldquo;Compra online, instala hoy&rdquo;:</strong> Mostrar desde la ficha de producto disponibilidad por sucursal, tiempos de instalación gratis y opciones de MSI.</td>
+          <td>Menor fricción en checkout móvil y medición de conversión en recolección en sucursal.</td>
+          <td>E-commerce / Operaciones en taller</td>
+        </tr>
+
+        <tr class="phase-row">
+          <td colspan="4">Días 61–90 &mdash; Crecimiento territorial y gobierno de datos</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>7</strong></td>
+          <td><strong>Pauta hiperlocal basada en DENUE (<code>SCIAN 468213</code>):</strong> Activar campañas geolocalizadas en radios de 3 y 5 km con menor saturación de competidores en la ZMM, priorizando envío gratis nacional e instalación gratis local.</td>
+          <td>Segmentación activa por zona y comparativa de CPA/ROAS frente a campañas genéricas.</td>
+          <td>Marketing / Dirección Comercial</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>8</strong></td>
+          <td><strong>Tablero semanal de control E-Commerce:</strong> Consolidar disponibilidad de SKUs ancla, velocidad móvil, caducidad de promociones, desempeño por sucursal y ventas en marketplace.</td>
+          <td>Reporte semanal automatizado con alertas de stock crítico y vencimiento de promos <code>T - 3 días</code>.</td>
+          <td>Analista de E-Commerce + Gerencia</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>9</strong></td>
+          <td><strong>Cadencia mensual de auditoría competitiva:</strong> Repetir internamente la revisión de surtido, precios de medidas clave y tiempos de respuesta digital para anticipar quiebres en temporadas pico.</td>
+          <td>Revisión mensual documentada con Top 5 acciones priorizadas.</td>
+          <td>Comercial + E-Commerce</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top: 8px; padding: 7px 10px; font-size: 7.9pt;">
+      <strong>Contacto para revisión o entrevista:</strong> José Carlos Ornelas &mdash; Listo para revisar
+      prioridades de los primeros 30 días, validar el cruce contra ERP/POS interno y profundizar en la
+      metodología de análisis.
+    </div>
+
+    <div class="p6-footer">
+      <strong>Nota metodológica y código reproducible:</strong> Este documento es un diagnóstico privado elaborado exclusivamente con fuentes públicas y no se publica ni difunde sin autorización. La metodología, el esquema de validación (<code>Pydantic v2</code>) y los scripts genéricos de análisis territorial (<code>INEGI DENUE</code> / <code>PageSpeed Insights v5</code>) están disponibles en: <code>github.com/jcotdata/ecommerce-geo-audit-template</code>
+    </div>
+  </section>
+
+</body>
+</html>
